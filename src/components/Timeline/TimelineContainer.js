@@ -2,7 +2,6 @@ import React, { useRef, useState } from 'react';
 import { useData } from '../../utils/DataContext';
 import { ACTION_TYPES } from '../../utils/appReducer';
 import TimelineBar from './TimelineBar';
-import DataVisualizer from './DataVisualizer';
 import VisualizationControls from './VisualizationControls';
 import './Timeline.css';
 
