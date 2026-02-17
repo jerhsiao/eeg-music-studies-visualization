@@ -97,7 +97,6 @@
   border-radius: var(--radius-md);
   font-weight: 500;
   cursor: pointer;
-  transition: var(--transition-standard);
 }
 
 .export-btn:hover {
@@ -165,14 +164,11 @@
   border-radius: var(--radius-sm);
   cursor: pointer;
   font-weight: 500;
-  transition: var(--transition-standard);
   margin-bottom: var(--space-md);
 }
 
 .navigate-to-match-btn:hover {
   background-color: var(--primary-dark);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
 }
 
 .reset-btn {
@@ -183,13 +179,10 @@
   border-radius: var(--radius-sm);
   cursor: pointer;
   font-weight: 500;
-  transition: var(--transition-standard);
 }
 
 .reset-btn:hover {
   background-color: var(--primary-dark);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
 }
 
 @media (max-width: 768px) {

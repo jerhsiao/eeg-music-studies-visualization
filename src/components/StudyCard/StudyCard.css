@@ -24,12 +24,11 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  min-height: 580px;
+  min-height: 400px;
 }
 
 .study-card:hover {
   box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
 }
 
 .study-header {
@@ -65,7 +64,6 @@
   border-radius: var(--radius-sm);
   font-size: var(--text-sm);
   font-weight: 500;
-  transition: var(--transition-standard);
 }
 
 .study-link:hover {
@@ -121,7 +119,6 @@
   padding: 0;
   margin-top: var(--space-sm);
   margin-bottom: var(--space-sm);
-  transition: var(--transition-standard);
 }
 
 .details-toggle:hover {

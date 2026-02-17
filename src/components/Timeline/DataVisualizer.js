@@ -478,14 +478,6 @@ const DataVisualizer = ({
                     height: `${barHeight}px`,
                     backgroundColor: color,
                     borderRadius: '4px 4px 0 0',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.target.style.opacity = '0.8';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.target.style.opacity = '1';
                   }}
                   title={`${category}: ${count} studies`}
                 />
@@ -591,8 +583,7 @@ const DataVisualizer = ({
                               height: `${segmentHeight}px`,
                               backgroundColor: color,
                               opacity: 0.85,
-                              border: '1px solid rgba(255, 255, 255, 0.3)',
-                              cursor: 'pointer'
+                              border: '1px solid rgba(255, 255, 255, 0.3)'
                             }}
                             title={`${category}: ${count} studies in ${year}`}
                           />

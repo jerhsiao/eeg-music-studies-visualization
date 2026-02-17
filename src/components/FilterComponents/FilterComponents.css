@@ -449,9 +449,7 @@
   background-color: var(--primary-dark);
 }
 
-.apply-year-range-btn:active {
-  transform: translateY(1px);
-}
+
 
 .dataset-filter-container {
   display: flex;

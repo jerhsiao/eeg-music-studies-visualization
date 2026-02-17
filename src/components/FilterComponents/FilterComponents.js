@@ -88,12 +88,12 @@ export const SearchableFilter = ({ category, options, placeholder }) => {
         setShowDropdown(false);
       }
     };
-    
+
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [dropdownRef]);
+  }, []);
   
   const selectOption = useCallback((option) => {
     dispatch({
@@ -279,19 +279,17 @@ export const SortOptionsFilter = ({ sortOptions, currentSort }) => {
   }, [dispatch]);
   
   useEffect(() => {
+    if (!openDropdowns['Sort By']) return;
+
     const handleClickOutside = (event) => {
       if (sortDropdownRef.current && !sortDropdownRef.current.contains(event.target)) {
         dispatch({
-          type: ACTION_TYPES.TOGGLE_DROPDOWN,
-          payload: 'Sort By'
+          type: ACTION_TYPES.CLOSE_ALL_DROPDOWNS
         });
       }
     };
-    
-    if (openDropdowns['Sort By']) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-    
+
+    document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
