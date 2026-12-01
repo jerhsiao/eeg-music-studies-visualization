@@ -6,8 +6,7 @@ export const ACTION_TYPES = {
   DATA_LOAD_ERROR: 'DATA_LOAD_ERROR',
   
   SET_SELECTED_YEAR: 'SET_SELECTED_YEAR',
-  SET_START_YEAR: 'SET_START_YEAR',
-  SET_END_YEAR: 'SET_END_YEAR',
+  SET_YEAR_RANGE: 'SET_YEAR_RANGE',
   
   SET_SEARCH_QUERY: 'SET_SEARCH_QUERY',
   SET_FILTER: 'SET_FILTER',
@@ -126,8 +125,8 @@ export const appReducer = (state, action) => {
           error: null 
         },
         selectedYear: defaultYear,
-        startYear: Math.max(dataYearRange.min, defaultYear - 5),
-        endYear: Math.min(dataYearRange.max, defaultYear + 5)
+        startYear: dataYearRange.min,
+        endYear: dataYearRange.max
       };
     }
     
@@ -152,12 +151,14 @@ export const appReducer = (state, action) => {
         endYear: Math.min(yearRange.max, newSelectedYear + 5)
       };
       
-    case ACTION_TYPES.SET_START_YEAR:
-      return { ...state, startYear: action.payload };
-      
-    case ACTION_TYPES.SET_END_YEAR:
-      return { ...state, endYear: action.payload };
-    
+    case ACTION_TYPES.SET_YEAR_RANGE: {
+      const { start, end } = action.payload;
+      const { min, max } = state.data.metadata.yearRange;
+      if (!Number.isInteger(start) || !Number.isInteger(end) ||
+          start < min || end > max || start > end) return state;
+      return { ...state, startYear: start, endYear: end, selectedYear: Math.round((start + end) / 2) };
+    }
+
     case ACTION_TYPES.SET_SEARCH_QUERY:
       return { ...state, searchQuery: action.payload || '' };
 

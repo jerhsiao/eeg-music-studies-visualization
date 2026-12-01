@@ -1,27 +1,31 @@
 :root {
-  --primary: #3b82f6;
-  --primary-light: #93c5fd;
-  --primary-dark: #2563eb;
-  --primary-bg: #eff6ff;
-  --secondary: #10b981;
-  --secondary-light: #6ee7b7;
-  --secondary-dark: #059669;
-  --secondary-bg: #ecfdf5;
+  --editorial: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --numbers: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --rust: #835036;
+  --paper: #f4f2eb;
+  --primary: #365d5a;
+  --primary-light: #c5c9b9;
+  --primary-dark: #25534d;
+  --primary-bg: #e2e5d9;
+  --secondary: #516558;
+  --secondary-light: #c9d3d7;
+  --secondary-dark: #34483b;
+  --secondary-bg: #e2e7e5;
   
-  --gray-50: #f9fafb;
-  --gray-100: #f3f4f6;
-  --gray-200: #e5e7eb;
-  --gray-300: #d1d5db;
-  --gray-400: #9ca3af;
-  --gray-500: #6b7280;
-  --gray-600: #4b5563;
-  --gray-700: #374151;
-  --gray-800: #1f2937;
-  --gray-900: #111827;
+  --gray-50: #f7f4ec;
+  --gray-100: #eae7de;
+  --gray-200: #dcdad0;
+  --gray-300: #b5b6a9;
+  --gray-400: #888b7f;
+  --gray-500: #63685c;
+  --gray-600: #53584e;
+  --gray-700: #3e443d;
+  --gray-800: #252621;
+  --gray-900: #1e211b;
   
-  --red-500: #ef4444;
-  --amber-500: #f59e0b;
-  --amber-100: #fef3c7;
+  --red-500: #97473f;
+  --amber-500: #946643;
+  --amber-100: #e8decb;
   
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -38,9 +42,9 @@
   
   --transition-standard: all 0.2s ease;
   
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
   
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
@@ -55,8 +59,8 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: var(--gray-100);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background-color: var(--paper);
   color: var(--gray-800);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -89,9 +93,10 @@ code {
 }
 
 .eeg-music-container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: var(--space-lg);
+  padding: clamp(18px, 2.8vw, 36px) clamp(18px, 5vw, 76px);
+  text-align: left;
 }
 
 .flexrow {
@@ -238,7 +243,7 @@ code {
   border: none;
   color: var(--gray-500);
   font-size: var(--text-lg);
-  font-weight: bold;
+  font-weight: 500;
   cursor: pointer;
   margin-left: var(--space-xs);
   line-height: 1;
@@ -330,3 +335,5 @@ code {
     grid-template-columns: 1fr;
   }
 }
+input, select, button { font: inherit; }
+:focus-visible { outline: 2px solid #9a4e36; outline-offset: 2px; }

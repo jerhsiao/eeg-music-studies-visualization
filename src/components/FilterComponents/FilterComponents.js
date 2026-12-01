@@ -29,15 +29,16 @@ export const StandardFilter = ({ category, options }) => {
   
   return (
     <div className="filter-dropdown">
-      <div 
+      <button type="button"
         className="filter-dropdown-header" 
+        aria-expanded={Boolean(openDropdowns[category.key])}
         onClick={toggleDropdown}
       >
-        <h4>{category.label}</h4>
-        <span className="dropdown-arrow">
+        <span>{category.label}</span>
+        <span className="dropdown-arrow" aria-hidden="true">
           {openDropdowns[category.key] ? '▲' : '▼'}
         </span>
-      </div>
+      </button>
       
       {openDropdowns[category.key] && (
         <div className="filter-options-dropdown">
@@ -124,6 +125,7 @@ export const SearchableFilter = ({ category, options, placeholder }) => {
         <input
           type="text"
           className="autocomplete-input"
+          aria-label={category.label}
           placeholder={placeholder}
           value={searchValue}
           onChange={(e) => setSearchValue(e.target.value)}
@@ -134,13 +136,13 @@ export const SearchableFilter = ({ category, options, placeholder }) => {
           <div className="autocomplete-dropdown">
             {filteredOptions.length > 0 ? (
               filteredOptions.map(option => (
-                <div 
+                <button type="button"
                   key={option} 
                   className={`autocomplete-item ${(activeFilters[category.key] || []).includes(option) ? 'active' : ''}`}
                   onClick={() => selectOption(option)}
                 >
                   {option}
-                </div>
+                </button>
               ))
             ) : (
               <div className="autocomplete-item no-results">
@@ -158,6 +160,7 @@ export const SearchableFilter = ({ category, options, placeholder }) => {
               <span>{option}</span>
               <button 
                 className="remove-filter-tag"
+                aria-label={`Remove ${option}`}
                 onClick={() => removeOption(option)}
               >
                 ×
@@ -206,13 +209,14 @@ export const MusicalFeaturesFilter = () => {
   
   return (
     <div className="filter-dropdown features-filter">
-      <div 
+      <button type="button"
         className="filter-dropdown-header" 
+        aria-expanded={Boolean(openDropdowns['Features Analyzed'])}
         onClick={toggleDropdown}
       >
-        <h4>Features Analyzed</h4>
-        <span className="dropdown-arrow">{openDropdowns['Features Analyzed'] ? '▲' : '▼'}</span>
-      </div>
+        <span>Features Analyzed</span>
+        <span className="dropdown-arrow" aria-hidden="true">{openDropdowns['Features Analyzed'] ? '▲' : '▼'}</span>
+      </button>
       
       {openDropdowns['Features Analyzed'] && (
         <div className="filter-options-dropdown features-dropdown">
@@ -297,24 +301,25 @@ export const SortOptionsFilter = ({ sortOptions, currentSort }) => {
   
   return (
     <div className="sort-dropdown" ref={sortDropdownRef}>
-      <div 
+      <button type="button"
         className="filter-dropdown-header" 
+        aria-expanded={Boolean(openDropdowns['Sort By'])}
         onClick={toggleDropdown}
       >
-        <h4>Sort By: {sortOptions.find(opt => opt.value === currentSort)?.label || 'Default'}</h4>
-        <span className="dropdown-arrow">{openDropdowns['Sort By'] ? '▲' : '▼'}</span>
-      </div>
+        <span>Sort By: {sortOptions.find(opt => opt.value === currentSort)?.label || 'Default'}</span>
+        <span className="dropdown-arrow" aria-hidden="true">{openDropdowns['Sort By'] ? '▲' : '▼'}</span>
+      </button>
       
       {openDropdowns['Sort By'] && (
         <div className="filter-options-dropdown">
           {sortOptions.map(option => (
-            <div 
+            <button type="button"
               key={option.value} 
               className={`sort-option ${currentSort === option.value ? 'active' : ''}`}
               onClick={() => handleSortChange(option.value)}
             >
               {option.label}
-            </div>
+            </button>
           ))}
         </div>
       )}
@@ -332,52 +337,25 @@ export const YearRangeFilter = () => {
     setTempEndYear(endYear);
   }, [startYear, endYear]);
   
-  const handleStartYearChange = useCallback((e) => {
-    const newStartYear = parseInt(e.target.value, 10);
-    if (!isNaN(newStartYear)) {
-      setTempStartYear(newStartYear);
-    }
-  }, []);
-  
-  const handleEndYearChange = useCallback((e) => {
-    const newEndYear = parseInt(e.target.value, 10);
-    if (!isNaN(newEndYear)) {
-      setTempEndYear(newEndYear);
-    }
-  }, []);
-  
-  const applyYearRange = useCallback(() => {
-    const middleYear = Math.round((tempStartYear + tempEndYear) / 2);
-    
-    dispatch({
-      type: ACTION_TYPES.SET_SELECTED_YEAR,
-      payload: middleYear
-    });
-    
-    dispatch({
-      type: ACTION_TYPES.SET_START_YEAR,
-      payload: tempStartYear
-    });
-    dispatch({
-      type: ACTION_TYPES.SET_END_YEAR,
-      payload: tempEndYear
-    });
-  }, [tempStartYear, tempEndYear, dispatch]);
-  
-  const minYear = metadata?.yearRange?.min || 1975;
-  const maxYear = metadata?.yearRange?.max || 2025;
-  
+  const { min, max } = metadata.yearRange;
+
+  const applyYearRange = (event) => {
+    event.preventDefault();
+    dispatch({ type: ACTION_TYPES.SET_YEAR_RANGE, payload: { start: Number(tempStartYear), end: Number(tempEndYear) } });
+  };
+
   return (
-    <div className="year-range-inputs">
+    <form className="year-range-inputs" onSubmit={applyYearRange}>
       <div className="year-input-group">
         <label htmlFor="start-year">Start Year:</label>
         <input
           id="start-year"
           type="number"
-          min={minYear}
-          max={maxYear}
+          min={min}
+          max={max}
+          required
           value={tempStartYear}
-          onChange={handleStartYearChange}
+          onChange={e => setTempStartYear(e.target.value)}
         />
       </div>
       
@@ -386,22 +364,28 @@ export const YearRangeFilter = () => {
         <input
           id="end-year"
           type="number"
-          min={minYear}
-          max={maxYear}
+          min={Number(tempStartYear) || min}
+          max={max}
+          required
           value={tempEndYear}
-          onChange={handleEndYearChange}
+          onChange={e => setTempEndYear(e.target.value)}
         />
       </div>
       
       <div className="year-input-group">
         <button 
           className="apply-year-range-btn"
-          onClick={applyYearRange}
+          type="submit"
         >
-          Apply Year Range
+          Apply years
         </button>
       </div>
-    </div>
+      <button type="button" className="clear-filters-btn" onClick={() => {
+        setTempStartYear(min);
+        setTempEndYear(max);
+        dispatch({ type: ACTION_TYPES.SET_YEAR_RANGE, payload: { start: min, end: max } });
+      }}>All years</button>
+    </form>
   );
 };
 
@@ -471,7 +455,8 @@ export const FilterContainer = () => {
       <div className="search-container">
         <input
           type="text"
-          placeholder="Search across all fields..."
+          aria-label="Search studies"
+          placeholder="Search studies by title, author, or keyword"
           value={searchQuery}
           onChange={handleSearchChange}
           className="search-input"
@@ -487,20 +472,11 @@ export const FilterContainer = () => {
         )}
       </div>
       
-      <div className="filters-section">
-        <div className="filters-header">
-          <h3>Filters</h3>
-          {Object.keys(activeFilters).length > 0 && (
-            <button 
-              className="clear-filters-btn" 
-              onClick={clearFilters}
-            >
-              Clear All Filters
-            </button>
-          )}
-        </div>
-        
-
+      <details className="filters-section">
+        <summary>Filters and sorting{Object.keys(activeFilters).length > 0 && ` (${Object.values(activeFilters).flat().length})`}</summary>
+        {Object.keys(activeFilters).length > 0 && (
+          <button className="clear-filters-btn" onClick={clearFilters}>Clear filters</button>
+        )}
         <YearRangeFilter />
         
         <div className="filter-row-top">
@@ -549,7 +525,8 @@ export const FilterContainer = () => {
         
         <div className="dataset-filter-container">
           <button
-            className={`dataset-filter-btn ${(activeFilters['Dataset'] || []).includes('Available') ? 'active' : ''}`}
+            className="dataset-filter-btn"
+            aria-pressed={(activeFilters.Dataset || []).includes('Publicly Available Datasets')}
             onClick={() => {
               dispatch({
                 type: ACTION_TYPES.TOGGLE_FILTER,
@@ -557,7 +534,7 @@ export const FilterContainer = () => {
               });
             }}
           >
-            Filter for publicly available datasets
+            Has a dataset link
           </button>
         </div>
 
@@ -569,6 +546,7 @@ export const FilterContainer = () => {
                   <span>{value}</span>
                   <button 
                     className="remove-filter-tag"
+                    aria-label={`Remove ${value}`}
                     onClick={() => {
                       dispatch({
                         type: ACTION_TYPES.REMOVE_FILTER,
@@ -583,7 +561,7 @@ export const FilterContainer = () => {
             ))}
           </div>
         )}
-      </div>
+      </details>
     </div>
   );
 };

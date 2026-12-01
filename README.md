@@ -25,8 +25,8 @@ This tool addresses this challenge by:
 ## Features
 
 ### Interactive Timeline & Navigation
-- **Full Timeline View**: Complete 1975-2025 visualization with clickable year selection and automatic 10-year viewing windows centered on selected years
-- **Visual Study Distribution**: Bar heights indicate study counts per year, with light blue showing all studies and dark blue highlighting filtered results
+- **Full Timeline View**: Complete 1975-2025 visualization with a selectable five-year window on either side of a focus year
+- **Visual Study Distribution**: Bar heights show experimental conditions per year. The colored portion shows conditions matching the current search and filters.
 - **Smart Range Controls**: Independent year range filtering for study cards while maintaining full timeline scale
 - **Expandable Study Cards**: Comprehensive study information with collapsible detailed methodology sections
 
@@ -52,7 +52,7 @@ This tool addresses this challenge by:
 - **Dual Visualization Modes**: Toggle between timeline navigation and comprehensive chart analysis with smooth transitions
 - **Multi-Metric Analysis**: Bar chart distributions for 6+ key metrics including stimulus types, training levels, participant ranges, channel configurations, paradigm types, and top analyzed features
 - **Time Series Capability**: Optional year-by-year breakdown showing how metric distributions evolved over decades of research
-- **Interactive Chart Elements**: Hover details, color-coded categories, comprehensive legends with study counts, and responsive design for different screen sizes
+- **Interactive Chart Elements**: Labeled distributions and stacked bars for observed years, with exact category counts available for each year
 
 ### Export & Research Tools
 - **Smart CSV Export**: Filtered datasets with automatically generated descriptive filenames including date ranges, search terms, and filter criteria
@@ -90,24 +90,24 @@ This tool addresses this challenge by:
 ## How to Use
 
 ### Quick Start
-**Timeline Navigation**: Click any year on the timeline (1975-2025) to select it and automatically view a 10-year window of studies centered on that year. The blue highlighted region shows your current viewing range, while the circle indicator marks your selected year.
+**Timeline Navigation**: All years are visible initially. Select a bar or use Focus year to see conditions within five years of that year. Choose All years to restore the full range.
 
-**Data Visualizer**: Click the "Data Visualizer" button to switch from timeline to interactive charts. Choose metrics from the dropdown (Stimulus Type, Musical Training, etc.), toggle "Time Breakdown" for year-by-year analysis, and hover over bars for detailed information.
+**Data Visualizer**: Choose Compare methods, select a metric, and turn on By year for stacked distributions. Open a year to see the exact counts.
 
-**Filtering & Search**: Use the comprehensive filter panel to narrow results by any combination of study characteristics. The search bar works across all fields simultaneously. Filter results appear as dark blue bars on the timeline and update study cards in real-time.
+**Filtering & Search**: Use the comprehensive filter panel to narrow results by any combination of study characteristics. The search bar works across all fields simultaneously. Filters and sorting opens the detailed controls. The timeline and condition cards update together.
 
-**Study Exploration**: Browse study cards below the timeline, click "Show More" for detailed methodology, and use the "Export to CSV" button to download your dataset with smart filename generation.
+**Study Exploration**: Browse study cards below the timeline, click "Show More" for detailed methodology, and use the "Export CSV" button to download your dataset with smart filename generation.
 
 ### Advanced Features
 **Custom Year Ranges**: Use Start/End Year controls for precise temporal filtering independent of timeline visualization. The selected year automatically moves to the center of your custom range.
 
-**Filter Management**: Active filters appear as removable tags. Use "Clear All Filters" for quick reset, or remove individual filters by clicking the × on each tag.
+**Filter Management**: Active filters appear as removable tags. Use "Clear filters" for quick reset, or remove individual filters by clicking the × on each tag.
 
 **Sorting & Organization**: Change result order using the Sort dropdown, with options for chronological, participant count, and passage length sorting that intelligently handles missing data.
 
 **Testing**: `dataProcessing.test.js` tests data processing and normalization from the CSV to what the user sees on screen. It ensures that data is correctly mapped, processed, and standardized. 
 
-**Adding to Database**: If you would like to add studies to the database, check out DataInputGuidelines.md on instructions for standard language, structure, and validating the data format.
+**Adding to Database**: If you would like to add studies to the database, see [the data entry guidelines](./data-entry-guidelines.md) for instructions for standard language, structure, and validating the data format.
 
 ## Database Statistics
 
@@ -172,9 +172,8 @@ The application is organized into modular React components:
 - **Main**: Top-level component handling overall layout, data loading, and coordination of subcomponents.
 - **StudyCard**: Displays an individual study's details, with expandable sections for more information.
 - **TimelineContainer**: Orchestrates the timeline view and embedded data visualizer. It now replaces the old single `Timeline` component.
-  - **TimelineBar**: Renders the year-by-year bars that show how many studies fall into each year.
-  - **DataVisualizer**: Displays a metric-based breakdown (e.g., "Musical Training," "Stimulus Type," etc.) as stacked bars or grouped charts.
-  - **VisualizationControls**: Provides UI controls (metric selector, time-breakdown toggle, etc.) for driving `DataVisualizer`.
+  - **TimelineBar** shows the total and matching conditions for each year.
+  - **DataVisualizer** groups the filtered conditions by metric. Its year view shows stacked bars and exact counts.
 - **FilterComponents**: Comprehensive filtering UI, including:
   - **StandardFilter** (dropdown selections)
   - **SearchableFilter** (autocomplete inputs)
@@ -201,7 +200,7 @@ The application is organized into modular React components:
 - **CSS3** (Modern styling with flexbox, grid, and animations)
 
 ### Data Processing
-- **Asynchronous Loading**: Fetch JSON on mount, with “loading” and “error” states surfaced in `Main`.
+- **Asynchronous Loading**: Fetch the study CSV on mount, with “loading” and “error” states surfaced in `Main`.
 - **Automated Categorization**:  
   - “Top Features,” “Participant Range,” and “Channel Count Range” are derived fields.  
   - Helper functions (`getParticipantRange`, `getChannelCountRange`) bucket raw values into categories.
@@ -209,15 +208,7 @@ The application is organized into modular React components:
 - **Derived Fields**:  
   - Quantities like `participantsValue` and `normalizedFeatures` get pre-computed so that filtering in `useMemo` runs fast.
 
-### Performance Optimizations
-- **Memoized Calculations** (`useMemo` everywhere)  
-  - `currentMetricData` (counts + categories for a chosen metric)  
-  - `timeSeriesData` (per-year breakdown when “time-breakdown” mode is on)  
-  - `visualizationMetrics` itself is defined once (either module-scope or wrapped in a `useMemo` with `[]`) to ensure stable references.
-- **Efficient Filtering**:  
-  - All filters (search text, dropdowns, year range) apply in a single pass through `data.studies` inside each memo.  
-  - We avoid deep clones—just a filtered array is created, then counts are tallied.
-
+The cards, method charts, and CSV export share the filtered records from `DataContext`. The timeline also retains per-year totals for the full dataset.
 
 ## Contributing
 

@@ -1,166 +1,56 @@
-import React, { forwardRef, useMemo } from 'react';
+import React from 'react';
 import { useData } from '../../utils/DataContext';
-import DataVisualizer from './DataVisualizer';
+import { ACTION_TYPES } from '../../utils/appReducer';
 
-const TimelineBar = forwardRef(({
-  visualizerMode,
-  selectedYear,
-  startYear,
-  endYear,
-  timelineStartYear,
-  timelineEndYear,
-  studyCountsByYear,
-  filteredStudyCountsByYear,
-  calculatePosition,
-  onTimelineClick,
-  selectedMetric,
-  timeBreakdown
-}, ref) => {
-  const { activeFilters, searchQuery } = useData();
+export default function TimelineBar() {
+  const { metadata, searchQuery, activeFilters, selectedYear, startYear, endYear, studyCountsByYear, filteredStudyCountsByYear, dispatch } = useData();
+  const { min, max } = metadata.yearRange;
+  const years = Array.from({ length: max - min + 1 }, (_, i) => min + i);
+  const peak = Math.max(1, ...Object.values(studyCountsByYear));
 
-  const timelineHeight = visualizerMode ? 300 : 100;
-  
-  const maxCount = useMemo(() => {
-    if (!visualizerMode) {
-      let max = 1;
-      for (let year = timelineStartYear; year <= timelineEndYear; year++) {
-        max = Math.max(max, studyCountsByYear[year] || 0);
-      }
-      return max;
-    }
-    return 1; 
-  }, [visualizerMode, studyCountsByYear, timelineStartYear, timelineEndYear]);
-
-  const positionPercentage = calculatePosition(selectedYear);
+  const allYears = startYear === min && endYear === max;
+  const focused = startYear === Math.max(min, selectedYear - 5) && endYear === Math.min(max, selectedYear + 5);
+  const selectYear = year => dispatch({ type: ACTION_TYPES.SET_SELECTED_YEAR, payload: year });
 
   return (
-    <div className={`timeline-container ${visualizerMode ? 'expanded' : ''}`} style={{ height: timelineHeight + 20 }}>
-      <div
-        className={`timeline-bar ${visualizerMode ? 'expanded' : ''}`}
-        ref={ref}
-        onClick={!visualizerMode ? onTimelineClick : undefined}
-        style={{ 
-          height: timelineHeight,
-          cursor: visualizerMode ? 'default' : 'pointer'
-        }}
-      >
-        {visualizerMode ? (
-          <DataVisualizer
-            selectedMetric={selectedMetric}
-            timeBreakdown={timeBreakdown}
-            timelineHeight={timelineHeight}
-            startYear={startYear}
-            endYear={endYear}
-            calculatePosition={calculatePosition}
-          />
-        ) : (
-          <>
-            {Array.from({ length: Math.floor((timelineEndYear - timelineStartYear) / 5) + 1 }, (_, i) => timelineStartYear + (i * 5))
-              .filter(year => year <= timelineEndYear)
-              .map(year => (
-                <div 
-                  key={`tick-${year}`}
-                  className="year-tick"
-                  style={{ 
-                    left: `${calculatePosition(year)}%`,
-                  }}
-                >
-                  <div className="tick-mark"></div>
-                  <span className="tick-label">{year}</span>
-                </div>
-              ))}
-            
-            {(timelineEndYear - timelineStartYear) <= 20 && Array.from({ length: timelineEndYear - timelineStartYear + 1 }, (_, i) => timelineStartYear + i)
-              .filter(year => year % 5 !== 0)
-              .map(year => (
-                <div 
-                  key={`minor-tick-${year}`}
-                  className="minor-year-tick"
-                  style={{ 
-                    left: `${calculatePosition(year)}%`,
-                  }}
-                >
-                  <div className="minor-tick-mark"></div>
-                  <span className="minor-tick-label">{year}</span>
-                </div>
-              ))}
-            
-            <div
-              className="year-window-highlight"
-              style={{
-                left: `${calculatePosition(startYear - 0.5)}%`,
-                width: `${calculatePosition(endYear + 0.5) - calculatePosition(startYear - 0.5)}%`,
-              }}
-            ></div>
-            
-            {/* Study count bars */}
-            {Object.entries(studyCountsByYear)
-              .filter(([year]) => parseInt(year) >= timelineStartYear && parseInt(year) <= timelineEndYear)
-              .map(([year, count]) => {
-                const position = calculatePosition(parseInt(year));
-                const chartHeight = timelineHeight - 20;
-                const rawHeight = (count / maxCount) * chartHeight;
-                const height = rawHeight < 4 ? 4 : rawHeight;
-                
-                return (
-                  <div
-                    key={`bar-${year}`}
-                    className={`year-bar ${parseInt(year) === selectedYear ? 'selected' : ''}`}
-                    style={{
-                      left: `${position}%`,
-                      height: `${height}px`,
-                      width: '16px',
-                      transform: 'translateX(-50%)'
-                    }}
-                    title={`${year}: ${count} ${count === 1 ? 'study' : 'studies'}`}
-                  ></div>
-                );
-              })}
-            
-            {(Object.keys(activeFilters).length > 0 || searchQuery.trim() !== '') && (
-              Object.entries(filteredStudyCountsByYear)
-                .filter(([year]) => parseInt(year) >= timelineStartYear && parseInt(year) <= timelineEndYear)
-                .map(([year, filteredCount]) => {
-                  if (filteredCount <= 0) return null;
-                  
-                  const position = calculatePosition(parseInt(year));
-                  const chartHeight = timelineHeight - 20;
-                  const rawHeight = (filteredCount / maxCount) * chartHeight;
-                  const height = rawHeight < 4 ? 4 : rawHeight;
-                  
-                  return (
-                    <div
-                      key={`filtered-bar-${year}`}
-                      className={`year-bar-filtered ${parseInt(year) === selectedYear ? 'selected' : ''}`}
-                      style={{
-                        left: `${position}%`,
-                        height: `${height}px`,
-                        width: '16px',
-                        transform: 'translateX(-50%)'
-                      }}
-                      title={`${year}: ${filteredCount} filtered ${filteredCount === 1 ? 'study' : 'studies'}`}
-                    ></div>
-                  );
-                })
-            )}
-
-            <div 
-              className="year-selector"
-              style={{ 
-                left: `${positionPercentage}%`,
-                transform: 'translateX(-50%)'
-              }}
-            >
-              <span className="selector-handle"></span>
-              <span className="selector-label">{selectedYear}</span>
-            </div>
-          </>
-        )}
+    <>
+      <div className="timeline-plot">
+        <div className="timeline-scale" aria-hidden="true"><span>{peak}</span><span>0</span></div>
+      <div className="timeline-bars" aria-label="Focus the timeline around a year">
+        {years.map(year => {
+          const total = studyCountsByYear[year] || 0;
+          const matching = filteredStudyCountsByYear[year] || 0;
+          const inRange = year >= startYear && year <= endYear;
+          const label = year + ': ' + matching + ' of ' + total + ' conditions match';
+          return (
+            <button key={year} tabIndex={-1} title={label} aria-label={label} className={inRange ? 'in-range' : ''}
+              onClick={() => selectYear(year)}>
+              <span className="year-total" style={{ height: (100 * total / peak) + '%' }} />
+              <span className="year-match" style={{ height: (100 * matching / peak) + '%' }} />
+            </button>
+          );
+        })}
       </div>
-    </div>
+      <div className="timeline-axis" aria-hidden="true">
+        {years.map(year => <span key={year}>
+          {(year === min || year === max || year % 10 === 0) &&
+            <small className={year !== min && year !== max && (year - min <= 5 || max - year <= 5) ? 'near-edge' : ''}>{year}</small>}
+        </span>)}
+      </div>
+      </div>
+      {(searchQuery || Object.values(activeFilters).some(values => values.length)) && (
+        <p className="timeline-key"><span>All conditions</span><span>Matching conditions</span></p>
+      )}
+      <p className="chart-note">
+        <label>Focus year <select value={allYears ? '' : focused ? selectedYear : 'custom'} onChange={e => {
+          if (e.target.value) selectYear(Number(e.target.value));
+          else dispatch({ type: ACTION_TYPES.SET_YEAR_RANGE, payload: { start: min, end: max } });
+        }}>
+          <option value="">All years</option>
+          {!allYears && !focused && <option value="custom" disabled>{startYear} to {endYear}</option>}
+          {years.map(year => <option key={year} value={year}>{year}</option>)}
+        </select></label> <span className="range-hint">Includes five years on either side.</span>
+      </p>
+    </>
   );
-});
-
-TimelineBar.displayName = 'TimelineBar';
-
-export default TimelineBar;
+}

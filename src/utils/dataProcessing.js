@@ -252,7 +252,6 @@ export function normalizeStudyData(entry, index) {
       case 'EEG Analysis Techniques':
       case 'Statistical Tests':
       case 'Event Markers':
-      case 'Stimulus Type':
         const items = parseArrayField(trimmed);
         if (items.length > 0) {
           if (key === 'Musical Training') {
@@ -267,6 +266,10 @@ export function normalizeStudyData(entry, index) {
         }
         break;
         
+      case 'Stimulus Type':
+        cleanedEntry[key] = trimmed.split(/[,;]/).map(value => value.trim()).filter(Boolean);
+        break;
+
       case 'DOI/URL':
       case 'Dataset': 
         if (trimmed.startsWith('http') || trimmed.startsWith('10.')) {
