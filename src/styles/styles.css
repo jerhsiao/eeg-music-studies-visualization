@@ -93,9 +93,8 @@ code {
 }
 
 .eeg-music-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: clamp(18px, 2.8vw, 36px) clamp(18px, 5vw, 76px);
+  width: 100%;
+  padding: clamp(18px, 2.8vw, 36px) clamp(18px, 2.5vw, 56px);
   text-align: left;
 }
 

@@ -52,6 +52,9 @@
 
 @media (max-width: 600px) {
   .eeg-music-container { padding-inline: 18px; }
-  .near-edge { display: none; }
   .metric-list li { grid-template-columns: minmax(6rem, 45%) 1fr 3ch; }
+}
+
+@media (max-width: 600px), (min-width: 761px) and (max-width: 960px) {
+  .timeline-axis .near-edge { display: none; }
 }

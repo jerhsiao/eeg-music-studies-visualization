@@ -28,6 +28,18 @@
 .condition-details dl { display: grid; grid-template-columns: minmax(7.5rem, 33%) minmax(0,1fr); gap: .35rem .75rem; }
 .condition-details dt { color: var(--gray-600); font-size: .8rem; }
 .condition-details dd { margin: 0; }
+.condition-details p, .condition-details dd { max-width: 74ch; }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .study-card {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "year stimuli" "citation stimuli";
+    row-gap: .35rem;
+  }
+  .study-year { grid-area: year; }
+  .study-citation { grid-area: citation; }
+  .study-stimuli { grid-area: stimuli; }
+}
 @media(max-width: 760px) {
   .study-card { grid-template-columns: minmax(0, 1fr); gap: .55rem; padding: 1rem 0 1.25rem; }
   .study-citation h3 { font-size: 1.45rem; }
