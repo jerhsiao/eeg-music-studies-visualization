@@ -1,5 +1,5 @@
 :root {
-  --editorial: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --numbers: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --rust: #835036;
   --paper: #f4f2eb;
@@ -59,7 +59,7 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-family: var(--ui-font);
   background-color: var(--paper);
   color: var(--gray-800);
   line-height: 1.5;
@@ -86,7 +86,6 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
-/* Layout */
 
 .App {
   text-align: center;
@@ -94,7 +93,7 @@ code {
 
 .eeg-music-container {
   width: 100%;
-  padding: clamp(18px, 2.8vw, 36px) clamp(18px, 2.5vw, 56px);
+  padding: clamp(12px, 1.3vw, 20px) clamp(16px, 2.5vw, 40px);
   text-align: left;
 }
 
@@ -159,7 +158,6 @@ code {
   margin-bottom: var(--space-md);
 }
 
-/* Buttons */
 .btn {
   border: none;
   border-radius: var(--radius-md);
@@ -208,7 +206,6 @@ code {
   background-color: var(--gray-100);
 }
 
-/* Input fields */
 .input {
   width: 100%;
   padding: var(--space-sm) var(--space-md);
@@ -274,7 +271,6 @@ code {
   padding: var(--space-md) var(--space-lg);
 }
 
-/* Dropdowns */
 .dropdown {
   position: relative;
 }

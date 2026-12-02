@@ -188,8 +188,6 @@ class CSVValidator {
   }
 
   async validate() {
-    console.log('Starting CSV Data Validation...\n');
-    
     try {
       await this.loadData();
       this.validateStudies();
@@ -209,8 +207,6 @@ class CSVValidator {
 
     const csvContent = fs.readFileSync(this.csvPath, 'utf8');
     const lines = csvContent.split('\n').filter(line => line.trim());
-    
-    console.log(`Found ${lines.length} lines (including header)`);
     
     if (lines.length < 2) {
       throw new Error('CSV file appears empty or has no data rows');
@@ -244,8 +240,6 @@ class CSVValidator {
         });
       }
     }
-    
-    console.log(`Parsed ${this.studies.length} studies\n`);
   }
 
   parseCSVLine(line) {
@@ -276,8 +270,6 @@ class CSVValidator {
   }
 
   validateStudies() {
-    console.log('Validating studies...\n');
-    
     let validStudies = 0;
     let participantExtractions = 0;
     let channelExtractions = 0;
@@ -424,16 +416,12 @@ class CSVValidator {
   }
 
   generateReport() {
-    console.log('VALIDATION REPORT');
-    console.log('='.repeat(50));
-    
-    console.log('\nSUMMARY:');
     console.log(`Total rows processed: ${this.stats.totalStudies}`);
-    console.log(`Successfully validated: ${this.stats.validStudies}`);
+    console.log(`Rows with a title and valid year: ${this.stats.validStudies}`);
     console.log(`Errors: ${this.errors.length}`);
     console.log(`Warnings: ${this.warnings.length}`);
     
-    console.log('\nPROCESSING STATISTICS:');
+    console.log('\nField coverage:');
     const participantRate = this.stats.validStudies > 0 ? Math.round((this.stats.participantExtractions / this.stats.validStudies) * 100) : 0;
     const channelRate = this.stats.validStudies > 0 ? Math.round((this.stats.channelExtractions / this.stats.validStudies) * 100) : 0;
     const timeRate = this.stats.validStudies > 0 ? Math.round((this.stats.timeExtractions / this.stats.validStudies) * 100) : 0;
@@ -454,7 +442,7 @@ class CSVValidator {
     }
     
     if (this.errors.length > 0) {
-      console.log('\nERRORS (Must Fix):');
+      console.log('\nErrors:');
       this.errors.slice(0, 10).forEach(error => {
         console.log(`  Row ${error.row}: ${error.message}${error.studyName ? ` (${error.studyName})` : ''}`);
       });
@@ -465,7 +453,7 @@ class CSVValidator {
     }
     
     if (this.warnings.length > 0) {
-      console.log('\nWARNINGS (Review Recommended):');
+      console.log('\nWarnings:');
       this.warnings.slice(0, 10).forEach(warning => {
         console.log(`  Row ${warning.row}: ${warning.message}${warning.studyName ? ` (${warning.studyName})` : ''}`);
       });
@@ -474,25 +462,11 @@ class CSVValidator {
         console.log(`  ... and ${this.warnings.length - 10} more warnings`);
       }
     }
-    
-    console.log('\nCONCLUSION:');
-    if (this.errors.length === 0) {
-      console.log('All data passed validation! Ready for production use.');
-    } else {
-      console.log(`Found ${this.errors.length} errors that must be fixed before production use.`);
-    }
-    
-    if (this.warnings.length > 0) {
-      console.log(`Found ${this.warnings.length} warnings that should be reviewed.`);
-    }
   }
 }
 
 async function main() {
   const csvPath = process.argv[2] || path.join(__dirname, '../../public/eeg-music-studies-database.csv');
-  
-  console.log('EEG Music Studies CSV Validator\n');
-  console.log(`Target file: ${path.resolve(csvPath)}\n`);
   
   const validator = new CSVValidator(csvPath);
   await validator.validate();

@@ -1,7 +1,7 @@
 .timeline-section { align-self: start; min-width: 0; }
 .chart-header, .metric-controls { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; }
 .chart-header { justify-content: space-between; align-items: center; margin-bottom: .35rem; }
-.chart-header h2 { font: 400 1.4rem/1.2 var(--editorial); letter-spacing: -.025em; }
+.chart-header h2 { font: 550 1rem/1.25 var(--ui-font); letter-spacing: -.025em; }
 .metric-controls select, .chart-note select {
   font: inherit; background: transparent; color: var(--gray-800); border: 0;
   border-bottom: 1px solid var(--gray-300); border-radius: 0; padding: .35rem 0;
@@ -9,7 +9,7 @@
 .timeline-plot { display: grid; grid-template-columns: 2ch minmax(0, 1fr); column-gap: .45rem; font: .69rem/1 var(--numbers); color: var(--gray-600); }
 .timeline-scale { display: flex; flex-direction: column; justify-content: space-between; text-align: right; }
 .timeline-bars, .timeline-axis { display: flex; }
-.timeline-bars { height: clamp(80px, 9.5vw, 145px); border-block: 1px solid var(--gray-300); }
+.timeline-bars { height: clamp(70px, 6vw, 92px); border-block: 1px solid var(--gray-300); }
 .timeline-bars button, .timeline-axis span { flex: 1; min-width: 0; position: relative; }
 .timeline-bars button { border: 0; background: transparent; }
 .timeline-bars button:hover, .timeline-bars button:focus-visible { background: var(--gray-200); }

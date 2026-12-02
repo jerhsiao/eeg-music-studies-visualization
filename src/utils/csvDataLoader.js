@@ -93,7 +93,7 @@ class CSVDataLoader {
           studies.push(processedStudy);
         }
       } catch (error) {
-        // Skip invalid rows silently
+        // A malformed condition should not hide the rest of the study.
       }
     });
 

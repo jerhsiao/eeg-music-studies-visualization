@@ -70,7 +70,7 @@ const Main = () => {
     return (
       <div className="loading-container">
         <div className="loading-spinner"></div>
-        <p>Loading EEG Music Studies Database and Visualizer...</p>
+        <p>Loading studies…</p>
       </div>
     );
   }
@@ -96,7 +96,7 @@ const Main = () => {
       </header>
       <div className="index-intro">
         <div className="intro-copy">
-          <h1>EEG music<br /> studies</h1>
+          <h1>EEG music studies</h1>
           <p>Music perception and cognition, {min} to {max}.</p>
           <p className="corpus-size">{studyCount} studies · {studies.length} experimental conditions</p>
         </div>
@@ -136,7 +136,6 @@ const Main = () => {
             </div>
           )}
           
-          <p>Try adjusting your year range, filters, or search term</p>
           {(Object.keys(activeFilters).length > 0 || searchQuery) && (
             <button 
               className="reset-btn" 

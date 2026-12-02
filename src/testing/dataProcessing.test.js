@@ -194,10 +194,10 @@ describe('Data Processing Unit Tests', () => {
 
     it('should reject entries missing required fields', () => {
       const invalidEntries = [
-        { 'Year': '2020' }, // Missing Study Name
-        { 'Study Name': 'Test' }, // Missing Year
-        { 'Study Name': '', 'Year': '2020' }, // Empty Study Name
-        { 'Study Name': 'Test', 'Year': '1800' }, // Invalid year
+        { 'Year': '2020' },
+        { 'Study Name': 'Test' },
+        { 'Study Name': '', 'Year': '2020' },
+        { 'Study Name': 'Test', 'Year': '1800' },
       ];
 
       const originalWarn = console.warn;
@@ -262,9 +262,6 @@ describe('Data Processing Unit Tests', () => {
     });
   });
 
-  // ============================================
-  // FILTERING TESTS
-  // ============================================
   describe('applyFilters', () => {
     const testStudies = [
       {
@@ -357,8 +354,8 @@ describe('Data Processing Unit Tests', () => {
 
     it('should filter by participant range correctly', () => {
       const studiesWithParticipants = [
-        { ...testStudies[0], participantsValue: 15 }, // Should map to '11-25'
-        { ...testStudies[1], participantsValue: 75 }  // Should map to '51-100'
+        { ...testStudies[0], participantsValue: 15 },
+        { ...testStudies[1], participantsValue: 75 }
       ];
 
 

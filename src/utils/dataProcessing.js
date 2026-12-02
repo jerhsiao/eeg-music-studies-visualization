@@ -97,7 +97,6 @@ export function parsePassageLength(lengthStr) {
     .replace(/total|each|per trial|averaged?/gi, '') 
     .trim();
   
-  // x minutes y seconds
   const minutesSecondsMatch = cleanStr.match(/(\d+(?:\.\d+)?)\s*(?:min|minute)s?\s*(?:and\s+)?(\d+(?:\.\d+)?)\s*(?:sec|second)s?/i);
   if (minutesSecondsMatch) {
     const minutes = parseFloat(minutesSecondsMatch[1]);
@@ -105,7 +104,6 @@ export function parsePassageLength(lengthStr) {
     return minutes * 60 + seconds;
   }
   
-  // mm:ss
   const timeMatch = cleanStr.match(/(\d+):(\d+)(?::(\d+))?/);
   if (timeMatch) {
     const minutes = parseInt(timeMatch[1], 10);
@@ -119,7 +117,6 @@ export function parsePassageLength(lengthStr) {
     return minutes * 60 + seconds;
   }
   
-  // for stuff like "2m30s"
   const abbreviatedMatch = cleanStr.match(/(\d+(?:\.\d+)?)m(?:in)?(?:\s*(\d+(?:\.\d+)?)s(?:ec)?)?/i);
   if (abbreviatedMatch) {
     const minutes = parseFloat(abbreviatedMatch[1]);

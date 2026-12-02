@@ -84,6 +84,7 @@ export default function StudyCard({ conditions }) {
   const doi = shared('DOI/URL');
   const dataset = shared('Dataset');
   const publication = shared('Publication');
+  const conditionList = <ul>{conditions.map(study => <Condition key={study.id} study={study} commonDOI={doi} commonDataset={dataset} />)}</ul>;
   return (
     <article className="study-card">
       <p className="study-year">{first.year}</p>
@@ -97,8 +98,10 @@ export default function StudyCard({ conditions }) {
         </div>
       </div>
       <div className="study-stimuli">
-        <h4>Experimental {conditions.length === 1 ? 'condition' : 'conditions'}</h4>
-        <ul>{conditions.map(study => <Condition key={study.id} study={study} commonDOI={doi} commonDataset={dataset} />)}</ul>
+        {conditions.length > 1 ? <details>
+          <summary>{conditions.length} experimental conditions</summary>
+          {conditionList}
+        </details> : conditionList}
       </div>
     </article>
   );

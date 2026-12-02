@@ -2,8 +2,8 @@ class Logger {
   constructor() {
     this.logs = [];
     this.maxLogs = 100;
-    this.enabled = process.env.NODE_ENV !== 'test'; // Auto-disable in tests
-    this.logLevel = process.env.NODE_ENV === 'production' ? 'warn' : 'info'; // for production = warn+error only
+    this.enabled = process.env.NODE_ENV !== 'test';
+    this.logLevel = process.env.NODE_ENV === 'production' ? 'warn' : 'info';
   }
   
   enable() { this.enabled = true; }
